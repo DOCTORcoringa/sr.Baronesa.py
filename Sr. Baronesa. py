@@ -1,0 +1,188 @@
+import re
+import time
+import sys
+import random
+import os
+from datetime import datetime
+
+# =========================================================
+#   DCL SYSTEM - DOCTOR CORINGA LUNÁTICO
+#   Uso restrito a ambientes controlados e autorizados.
+# =========================================================
+
+# Cores ANSI
+MAGENTA = "\033[35m"
+YELLOW  = "\033[33m"
+GREEN   = "\033[32m"
+CYAN    = "\033[36m"
+RED     = "\033[31m"
+BLUE    = "\033[34m"
+RESET   = "\033[0m"
+
+# Limpar tela
+def limpar_tela():
+    os.system('clear')
+
+# Banner ASCII com nome DCL SYSTEM em cima e Doctor Coringa Lunático
+def banner_ascii():
+    print(f"{MAGENTA}╔══════════════════════════════╗{RESET}")
+    print(f"{YELLOW}           DCL SYSTEM{RESET}")
+    print(f"{CYAN}╔═══╦═══╦═══╦═╗╔═╗─╔╗──╔╗{RESET}")
+    print(f"{CYAN}║╔═╗║╔═╗║╔═╗║║╚╝║║─║║──║║{RESET}")
+    print(f"{CYAN}║╚══╣╚═╝║║─║║╔╗╔╗╠═╝╠══╣║{RESET}")
+    print(f"{CYAN}╚══╗║╔══╣╚═╝║║║║║║╔╗║╔═╣║{RESET}")
+    print(f"{CYAN}║╚═╝║║──║╔═╗║║║║║║╚╝║╚═╣╚╗{RESET}")
+    print(f"{CYAN}╚═══╩╝──╚╝─╚╩╝╚╝╚╩══╩══╩═╝{RESET}")
+    print(f"{YELLOW}       Doctor Coringa Lunático{RESET}")
+    print(f"{MAGENTA}╚══════════════════════════════╝{RESET}")
+
+# Barra de carregamento animada
+def barra_de_carregamento(total=20, delay=0.05):
+    for i in range(total + 1):
+        percent = int((i / total) * 100)
+        barra = "█" * i + "-" * (total - i)
+        sys.stdout.write(f"\r{CYAN}[{barra}] {percent}%{RESET}")
+        sys.stdout.flush()
+        time.sleep(delay)
+    print("\n")
+
+# Validar número
+def validar_numero(numero):
+    return bool(re.fullmatch(r"55\d{10,11}", numero))
+
+# Caixinha padronizada
+def caixinha(mensagem):
+    linhas = mensagem.split('\n')
+    largura = len(max(linhas, key=len)) + 4
+    print(MAGENTA + "╭" + "─" * (largura-2) + "╮" + RESET)
+    for linha in linhas:
+        print(f"☞ {linha}")
+    print(MAGENTA + "╰" + "─" * (largura-2) + "╯" + RESET)
+
+# Entrada do número
+def entrada_numero():
+    while True:
+        limpar_tela()
+        banner_ascii()
+        caixinha("DIGITE O SEU NÚMERO\nCOM O DDI (CÓDIGO DO PAÍS)\nEXEMPLO:\n5591987654321")
+        numero = input(f"{CYAN}☞ {RESET}")
+        if validar_numero(numero):
+            caixinha(f"INICIALIZANDO COM O NÚMERO:\n{numero}")
+            time.sleep(1)
+            return numero
+        else:
+            limpar_tela()
+            banner_ascii()
+            caixinha("NÚMERO INVÁLIDO!\nUSE O FORMATO 55 + DDD + NÚMERO\nEXEMPLO: 5591987654321")
+            input(f"{CYAN}☞ PRESS ENTER PARA TENTAR NOVAMENTE{RESET}")
+
+# Entrada da quantidade
+def entrada_quantidade():
+    while True:
+        limpar_tela()
+        banner_ascii()
+        caixinha("DIGITE A QUANTIDADE DE ENVIO\nVALOR PERMITIDO: 1 ATÉ 10000")
+        try:
+            qtd = int(input(f"{CYAN} ☞. {RESET}"))
+            if 1 <= qtd <= 10000:
+                return qtd
+            else:
+                limpar_tela()
+                banner_ascii()
+                caixinha("QUANTIDADE INVÁLIDA! DIGITE ENTRE 1 E 10000")
+                time.sleep(1)
+        except ValueError:
+            limpar_tela()
+            banner_ascii()
+            caixinha("POR FAVOR, DIGITE UM NÚMERO VÁLIDO")
+            time.sleep(1)
+
+# Entrada do delay
+def entrada_delay():
+    while True:
+        limpar_tela()
+        banner_ascii()
+        caixinha("DIGITE O DELAY ENTRE ENVIO\n0 = SEM DELAY\nACIMA DE 0 = ATRASO EM SEGUNDOS")
+        try:
+            delay = int(input(f"{CYAN} ☞. {RESET}"))
+            if delay >= 0:
+                return delay
+            else:
+                limpar_tela()
+                banner_ascii()
+                caixinha("DELAY INVÁLIDO! USE 0 OU NÚMERO POSITIVO")
+                time.sleep(1)
+        except ValueError:
+            limpar_tela()
+            banner_ascii()
+            caixinha("POR FAVOR, DIGITE UM NÚMERO VÁLIDO")
+            time.sleep(1)
+
+# Menu principal
+def mostrar_menu():
+    limpar_tela()
+    banner_ascii()
+    caixinha("MENU PRINCIPAL:\n1 ➟ SPAM\n2 ➟ SPAMWA\n3 ➟ DENUNCIAR\n4 ➟ DCL-SYSTEM\n5 ➟ SAIR")
+    print(f"{MAGENTA}☞  SELECIONE UMA OPÇÃO ABAIXO{RESET}")
+    op = input(f"{CYAN} ☞  OPÇÃO: {RESET}")
+    return op
+
+# Executar operação
+def executar_operacao(op, numero, quantidade, delay):
+    limpar_tela()
+    banner_ascii()
+    caixinha(f"INICIANDO OPERAÇÃO\nCOM O NÚMERO:\n{numero}\nQUANTIDADE: {quantidade}")
+    
+    # Animação simples de execução
+    for _ in range(3):
+        sys.stdout.write(f"\r{CYAN}☞  EXECUTANDO...{RESET}")
+        sys.stdout.flush()
+        time.sleep(0.5)
+        sys.stdout.write("\r                     ")
+        sys.stdout.flush()
+        time.sleep(0.5)
+    
+    barra_de_carregamento(20, 0.05)
+    
+    transacao_id = random.randint(100000,999999)
+    data_hora = datetime.now().strftime("%d/%m/%Y %H:%M:%S")
+    limpar_tela()
+    banner_ascii()
+    caixinha(f"OPERAÇÃO CONCLUÍDA\nNÚMERO ALVO: {numero}\nQUANTIDADE: {quantidade}\nSISTEMA: DCL SYSTEM\nID DE TRANSAÇÃO: {transacao_id}\nDATA/HORÁRIO: {data_hora}\nPLATAFORMA: Termux\nSISTEMA OPERACIONAL: DCL SYSTEM\nCRIADOR: Doctor Coringa Lunático")
+    input(f"{CYAN} ☞. PRESS ENTER PARA VOLTAR AO MENU{RESET}")
+
+# Programa principal
+def main():
+    while True:
+        op = mostrar_menu()
+        if op in ['1','2','3','4']:
+            numero = entrada_numero()
+            quantidade = entrada_quantidade()
+            delay = entrada_delay()
+            executar_operacao(op, numero, quantidade, delay)
+        elif op == '5':
+            limpar_tela()
+            banner_ascii()
+            caixinha("SAINDO DO DCL SYSTEM...\nATÉ LOGO!")
+            break
+        else:
+            limpar_tela()
+            banner_ascii()
+            caixinha("OPÇÃO INVÁLIDA!")
+            time.sleep(1)
+
+        print(f"""
+{MAGENTA}╭─────────────────────────────────╮
+ DCL SYSTEM - DOCTOR CORINGA LUNÁTICO
+
+
+{YELLOW}⚠️ ESTE SCRIPT SÓ DEVE SER USADO 
+EM AMBIENTES CONTROLADOS
+E PERMITIDOS PELO 
+DOCTOR CORINGA LUNÁTICO.{RESET}
+╰─────────────────────────────────╯
+""")
+        time.sleep(6)
+
+if __name__ == "__main__":
+    main()
